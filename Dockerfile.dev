@@ -1,0 +1,40 @@
+# Development Dockerfile with additional tools
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies including dev tools
+RUN apt-get update && apt-get install -y \
+    gcc \
+    curl \
+    git \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements files
+COPY requirements*.txt ./
+
+# Install Python dependencies including dev dependencies
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt && \
+    pip install -r requirements-sse.txt && \
+    pip install -r requirements-dev.txt
+
+# Copy source code
+COPY . .
+
+# Install the package in development mode
+RUN pip install -e .
+
+# Expose port for SSE mode
+EXPOSE 8080
+
+# Default command for development
+CMD ["bash"]

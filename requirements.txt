@@ -1,0 +1,13 @@
+# Core MCP dependencies
+mcp>=1.0.0
+mcp[cli]>=1.2.1
+
+# Basic dependencies
+argparse>=1.4.0
+httpx>=0.28.1
+python-dotenv>=1.0.1
+python-dateutil>=2.8.2
+
+# SSE dependencies
+starlette>=0.40.0
+uvicorn>=0.30.0

@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  mcp-template-stdio:
+    build: .
+    container_name: mcp-template-stdio
+    command: ["python", "-m", "mcp_template_server", "--debug"]
+    volumes:
+      - ./src:/app/src
+    stdin_open: true
+    tty: true
+    environment:
+      - MCP_LOG_LEVEL=DEBUG
+
+  mcp-template-sse:
+    build: .
+    container_name: mcp-template-sse
+    command: ["python", "-m", "mcp_template_server", "--mode", "sse", "--host", "0.0.0.0", "--port", "8080", "--debug"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./src:/app/src
+    environment:
+      - MCP_LOG_LEVEL=DEBUG
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/sse"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: mcp-template-network
