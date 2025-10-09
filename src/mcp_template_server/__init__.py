@@ -17,10 +17,10 @@ Features:
 Usage:
     Basic usage (stdio mode):
         python -m mcp_template_server
-    
+
     SSE mode for web applications:
         python -m mcp_template_server --mode sse --host 0.0.0.0 --port 8080
-    
+
     With debug logging:
         python -m mcp_template_server --debug
 
@@ -47,7 +47,7 @@ from .server import main
 
 __all__ = [
     "__version__",
-    "__author__", 
+    "__author__",
     "__email__",
     "main",
 ]

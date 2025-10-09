@@ -18,8 +18,4 @@ def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
 @pytest.fixture
 def sample_args():
     """Sample arguments for tool testing."""
-    return {
-        "text": "test message",
-        "number": 42,
-        "flag": True
-    }
+    return {"text": "test message", "number": 42, "flag": True}
